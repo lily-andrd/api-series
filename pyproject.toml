@@ -10,3 +10,14 @@ dependencies = [
     "python-dotenv>=1.2.2",
     "sqlalchemy>=2.0.48",
 ]
+
+[tool.fastapi]
+entry-point = "app.main:app"
+
+env.file = ".env"
+
+[tool.uv.env]
+env-file = ".env"
+
+[tool.uv.scripts]
+dev = "fastapi dev app/main.py"

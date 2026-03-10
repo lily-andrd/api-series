@@ -13,4 +13,3 @@ def read_item(item_id: int, q: str | None = None):
 @app.get("/soma")
 def soma(a: int, b: int):
     return {"soma": a + b}
-
