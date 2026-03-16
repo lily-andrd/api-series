@@ -1,3 +1,5 @@
+from sys import api_version
+
 from sqlalchemy import create_engine, text
 from sqlalchemy.orm import sessionmaker, declarative_base
 from os import getenv
@@ -5,15 +7,17 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-SERVER_URL =f"mysql+pymysql://{getenv ('DB_USER')}:{getenv('DB_PSWD')}@{getenv('DB_HOST')}"
+SERVER_URL =f"mysql+pymysql://root:admin@localhost"
 
 engine_server = create_engine(SERVER_URL)
 
 with engine_server.connect() as conn:
-    conn.execute(text(f"CREATE DATABASE IF NOT EXISTS {getenv('DB_NAME')}"))
+    conn.execute(text(f"CREATE DATABASE IF NOT EXISTS series_api"))
     conn.commit()
 
-DATABASE_URL = f"mysql+pymysql://{getenv ('DB_USER')}:{getenv('DB_PSWD')}@{getenv('DB_HOST')}/{getenv('DB_NAME')}"
+
+# DATABASE_URL = f"mysql+pymysql://{getenv('DB_USER')}:{getenv('DB_USER')}@{getenv('DB_HOST')}/{getenv('DB_NAME')}"
+DATABASE_URL = f"mysql+pymysql://root:admin@localhost/series_api"
 
 engine = create_engine(DATABASE_URL)
 
@@ -27,3 +31,5 @@ def get_db():
         yield db
     finally:
         db.close()
+
+
